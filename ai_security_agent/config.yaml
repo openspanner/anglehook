@@ -1,0 +1,74 @@
+# AngleHook 配置文件
+# LLM 配置 (可插拔模型层)
+llm:
+  mode: "cloud"              # cloud | local | hybrid  (hybrid = 云端优先、本地兜底)
+  temperature: 0.1
+  max_tokens: 4096
+
+  # 云端模型 (mode=cloud / hybrid 时生效)
+  cloud:
+    provider: "openai"       # openai | deepseek | custom
+    model: "gpt-4o"
+    api_key: "${OPENAI_API_KEY}"
+    base_url: "${OPENAI_BASE_URL}"
+
+  # 本地模型 (mode=local / hybrid 时生效) — 代码不离开企业内网
+  local:
+    provider: "ollama"       # ollama | local | custom
+    model: "qwen2.5-coder:7b"
+    api_key: "ollama"
+    base_url: "http://localhost:11434/v1"
+
+# 分析配置
+analysis:
+  target_dir: "./"
+  languages: ["python", "javascript", "java", "go", "php"]
+  max_file_size_mb: 5
+  exclude_patterns:
+    - "node_modules"
+    - "venv"
+    - ".git"
+    - "__pycache__"
+    - "dist"
+    - "build"
+
+# 漏洞知识库开关
+vulnerability_types:
+  sql_injection: true
+  xss: true
+  csrf: true
+  rce: true
+  ssrf: true
+  file_upload: true
+  auth_bypass: true
+  supply_chain: true
+  deserialization: true
+  path_traversal: true
+  crypto_weakness: true
+
+# 动态沙箱配置
+sandbox:
+  enabled: false              # 是否启用动态验证
+  docker_image: "ai-security-sandbox:latest"
+  timeout_seconds: 30
+  memory_limit_mb: 256
+  network: "none"             # none | bridge
+
+# 自动修复配置
+repair:
+  test_command: ""            # 修复后运行的测试命令，如 "pytest"；留空则跳过
+  backup: true                # 修复前是否备份原文件 (.bak)
+
+# 报告配置
+report:
+  format: "html"              # html | markdown | json
+  output_dir: "./reports"
+  include_safe_code: true
+  cvss_version: "3.1"
+
+# 日志
+logging:
+  level: "INFO"
+  file: "logs/ai_security_agent.log"
+  when: "midnight"        # 轮转周期：midnight=每天 / H=每小时 / W0=每周
+  backup_count: 7         # 保留最近 N 个轮转日志，旧的自动删除

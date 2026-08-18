@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# 密钥与本地配置（切勿提交真实密钥）
+.env
+
+# 运行时产物
+logs/
+reports/
+uploads/
+*.bak
+
+# IDE / 编辑器
+.idea/
+.vscode/

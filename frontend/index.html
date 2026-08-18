@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AngleHook - AI 代码审计平台</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">AngleHook</div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 配置面板 -->
+    <aside class="panel config">
+      <h2>扫描配置</h2>
+
+      <label class="field">
+        <span class="label">目标路径</span>
+        <input id="target" type="text" placeholder="项目路径，如 ./projects/demo" value="./projects/demo">
+      </label>
+
+      <div class="field">
+        <span class="label">上传文件扫描</span>
+        <div id="drop-zone" class="drop-zone">
+          <span>拖拽文件到此处，或点击选择</span>
+          <input id="file-input" type="file" accept=".py,.js,.ts,.jsx,.tsx,.java,.go,.php,.rb,.c,.cpp,.cs,.swift,.kt,.rs,.yaml,.yml,.toml,.json,.xml" multiple hidden>
+        </div>
+        <div id="file-list" class="file-list"></div>
+        <div id="file-name" class="file-name">未选择文件</div>
+        <button id="upload-btn" class="btn outline" type="button">上传并扫描</button>
+      </div>
+
+      <div class="field">
+        <span class="label">模型模式</span>
+        <div class="modes">
+          <label class="mode"><input type="radio" name="mode" value="local"><span>本地模型</span></label>
+          <label class="mode"><input type="radio" name="mode" value="cloud" checked><span>云端模型</span></label>
+          <label class="mode"><input type="radio" name="mode" value="hybrid"><span>混合模式</span></label>
+        </div>
+      </div>
+
+      <label class="field toggle">
+        <input id="enable-ai" type="checkbox" checked>
+        <span>AI 深度分析</span>
+      </label>
+
+      <button id="scan-btn" class="btn primary">开始扫描</button>
+      <div id="status" class="status">就绪</div>
+    </aside>
+
+    <!-- 结果面板 -->
+    <section class="results">
+      <div id="empty" class="empty">输入目标路径，点击「开始扫描」</div>
+
+      <div id="progress" class="panel hidden">
+        <h2>扫描进度</h2>
+        <div id="steps" class="steps"></div>
+        <div class="progress">
+          <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+          <div class="progress-meta">
+            <span id="progress-label">等待开始</span>
+            <span id="progress-pct">0%</span>
+          </div>
+        </div>
+        <div id="live-log" class="live-log"></div>
+      </div>
+
+      <div id="result" class="hidden">
+        <div class="result-actions">
+          <a id="download-report" class="btn download" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>下载检测报告</span>
+          </a>
+        </div>
+        <div class="score-row">
+          <div class="score-box">
+            <div class="score-num" id="security-score">-</div>
+            <div class="score-label">项目安全评分</div>
+          </div>
+          <div class="score-box">
+            <div class="score-num risk" id="risk-score">-</div>
+            <div class="score-label">风险评分 / 100</div>
+          </div>
+          <div class="verdict" id="verdict"></div>
+        </div>
+
+        <div class="panel">
+          <h2>评分维度</h2>
+          <div id="sub-scores"></div>
+        </div>
+
+        <div class="panel">
+          <h2>严重度分布</h2>
+          <div id="sev-counts" class="sev-counts"></div>
+        </div>
+
+        <div class="panel">
+          <h2>发现 (<span id="finding-count">0</span>)</h2>
+          <div id="findings"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">AngleHook 1.0</footer>
+
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal" id="modal"></div>
+  </div>
+
+  <script src="/main.js"></script>
+</body>
+</html>
